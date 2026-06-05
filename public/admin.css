@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
+:root { --ink:#482c21; --red:#a73e2b; --cream:#e1d4c2; --paper:#f7f1e8; --muted:#8d766b; --line:rgba(72,44,33,.1); }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; color:var(--ink); background:var(--paper); font-family:"Alibaba PuHuiTi","阿里巴巴普惠体","Noto Sans SC",sans-serif; display:grid; grid-template-columns:245px 1fr; }
+button,input,textarea,select { font:inherit; }
+.sidebar { position:sticky; top:0; height:100vh; padding:30px 20px; color:#f8eee2; background:var(--ink); display:flex; flex-direction:column; }
+.admin-brand { display:flex; align-items:center; gap:12px; color:inherit; text-decoration:none; }
+.admin-brand > span { display:grid; place-items:center; width:45px; height:45px; border-radius:16px; background:var(--red); font:900 23px "Noto Serif SC",serif; box-shadow:inset 0 1px 0 rgba(255,255,255,.3); }
+.admin-brand strong,.admin-brand small { display:block; }
+.admin-brand strong { font-family:"Noto Serif SC",serif; letter-spacing:.1em; }
+.admin-brand small { margin-top:4px; opacity:.5; font-size:9px; letter-spacing:.12em; }
+.sidebar nav { display:grid; gap:8px; margin-top:55px; }
+.sidebar nav button,.sidebar nav a { padding:13px 14px; color:rgba(255,255,255,.62); border:0; border-radius:14px; background:transparent; text-align:left; text-decoration:none; cursor:pointer; }
+.sidebar nav .active { color:white; background:rgba(255,255,255,.1); }
+.palette { margin-top:auto; display:flex; align-items:center; gap:5px; }
+.palette i { width:21px; height:21px; border-radius:7px; border:1px solid rgba(255,255,255,.2); }
+.palette small { margin-left:6px; opacity:.5; }
+main { padding:40px clamp(25px,5vw,70px); min-width:0; }
+header { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; }
+header p,.dialog-head p { margin:0 0 5px; color:var(--red); font-size:9px; font-weight:700; letter-spacing:.25em; }
+h1 { margin:0; font:900 34px "Noto Serif SC",serif; }
+header span { display:block; margin-top:8px; color:var(--muted); font-size:12px; }
+.primary-button,.secondary-button { min-height:43px; padding:0 19px; border-radius:15px; cursor:pointer; }
+.primary-button { color:white; border:1px solid rgba(255,255,255,.5); background:linear-gradient(135deg,#bd5842,var(--red)); box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 20px rgba(167,62,43,.2); }
+.secondary-button { color:var(--ink); border:1px solid var(--line); background:white; }
+.summary { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:30px 0 20px; }
+.summary article { padding:20px; border:1px solid rgba(255,255,255,.8); border-radius:22px; background:rgba(255,255,255,.6); box-shadow:0 10px 30px rgba(72,44,33,.06); }
+.summary span { color:var(--muted); font-size:10px; }
+.summary strong { display:block; margin-top:8px; color:var(--red); font:800 27px "Noto Serif SC",serif; }
+.panel { overflow:hidden; border:1px solid rgba(255,255,255,.85); border-radius:24px; background:rgba(255,255,255,.68); box-shadow:0 18px 45px rgba(72,44,33,.07); }
+.toolbar { padding:16px; display:flex; gap:10px; border-bottom:1px solid var(--line); }
+.toolbar label { flex:1; display:flex; align-items:center; gap:8px; padding:0 13px; border:1px solid var(--line); border-radius:13px; background:white; }
+.toolbar input,.toolbar select { width:100%; padding:10px 0; border:0; outline:0; background:transparent; }
+.toolbar select { max-width:160px; padding:10px 12px; border:1px solid var(--line); border-radius:13px; background:white; }
+.table-wrap { overflow:auto; }
+table { width:100%; border-collapse:collapse; }
+th,td { padding:14px 16px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+th { color:var(--muted); font-size:9px; letter-spacing:.08em; background:rgba(225,212,194,.15); }
+td { font-size:12px; }
+td strong,td small { display:block; }
+td small { max-width:230px; margin-top:4px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; }
+.status { padding:5px 9px; border-radius:99px; color:#3c7754; background:#e6f3ea; font-size:9px; }
+.status.off { color:#8e6c62; background:#eee7e3; }
+.secret { color:var(--red); font-weight:700; }
+.table-actions { display:flex; gap:6px; }
+.table-actions button { padding:6px 9px; border:1px solid var(--line); border-radius:9px; background:white; cursor:pointer; font-size:10px; }
+.table-actions button.delete { color:var(--red); }
+dialog { width:min(760px,calc(100% - 30px)); max-height:90vh; padding:0; border:0; border-radius:28px; color:var(--ink); background:var(--paper); box-shadow:0 30px 100px rgba(72,44,33,.35); }
+dialog::backdrop { background:rgba(48,30,24,.55); backdrop-filter:blur(6px); }
+dialog form { padding:26px; }
+.dialog-head { display:flex; align-items:flex-start; justify-content:space-between; }
+.dialog-head h2 { margin:0; font:800 25px "Noto Serif SC",serif; }
+.close-button { width:38px; height:38px; border:1px solid var(--line); border-radius:13px; background:white; cursor:pointer; }
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:22px; max-height:60vh; overflow:auto; padding-right:5px; }
+.form-grid label { color:var(--muted); font-size:10px; }
+.form-grid label.wide { grid-column:1/-1; }
+.form-grid input,.form-grid textarea { display:block; width:100%; margin-top:6px; padding:11px 12px; color:var(--ink); border:1px solid var(--line); border-radius:12px; background:white; outline:0; }
+.form-grid textarea { min-height:76px; resize:vertical; }
+.form-grid input:focus,.form-grid textarea:focus { border-color:rgba(167,62,43,.55); box-shadow:0 0 0 3px rgba(167,62,43,.08); }
+.switches { display:flex; align-items:center; gap:16px; padding-top:20px; }
+.switches label { color:var(--ink); }
+.dialog-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:22px; }
+.admin-toast { position:fixed; right:28px; bottom:28px; padding:12px 18px; border-radius:14px; color:white; background:var(--ink); transform:translateY(15px); opacity:0; transition:.25s; }
+.admin-toast.show { transform:none; opacity:1; }
+@media(max-width:850px) { body{display:block}.sidebar{position:static;width:100%;height:auto;padding:16px 20px;flex-direction:row;align-items:center}.sidebar nav{margin:0 0 0 auto;display:flex}.palette{display:none}main{padding:25px 16px}.summary{grid-template-columns:1fr 1fr}header{align-items:flex-start}.form-grid{grid-template-columns:1fr}.form-grid label.wide{grid-column:auto} }

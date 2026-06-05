@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f5eee4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="今日食签" />
+    <title>今日食签</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/assets/app-icon.svg" />
+    <link rel="apple-touch-icon" href="/assets/app-icon-180.png" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <main class="phone-shell" id="app">
+      <header class="topbar">
+        <button class="icon-button back-button hidden" aria-label="返回">‹</button>
+        <a class="brand" href="#home" aria-label="今日食签首页">
+          <span class="brand-seal">食</span>
+          <span>今日食签</span>
+        </a>
+        <button class="icon-button sound-button" aria-label="背景音乐开关" aria-pressed="false">
+          <span class="music-note">♪</span>
+          <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </header>
+
+      <section class="view active" data-view="home">
+        <div class="home-copy">
+          <p class="eyebrow">一餐一签 · 顺心而食</p>
+          <h1>今天，吃点<br /><em>命中注定</em>的</h1>
+          <p class="lead">静下心来，想着你此刻最想问的事。<br />摇一摇，让今日食缘落入手中。</p>
+        </div>
+        <div class="altar">
+          <div class="sun-disc"></div>
+          <div class="incense incense-left"></div>
+          <div class="incense incense-right"></div>
+          <div class="fortune-pot">
+            <div class="sticks">
+              <i style="--r:-10deg;--h:120px"></i>
+              <i style="--r:-4deg;--h:135px"></i>
+              <i style="--r:3deg;--h:128px"></i>
+              <i style="--r:9deg;--h:118px"></i>
+              <i style="--r:14deg;--h:126px"></i>
+            </div>
+            <span class="pot-rim"></span>
+            <span class="pot-body"><b>食</b><small>签</small></span>
+          </div>
+          <div class="table-shadow"></div>
+        </div>
+        <button class="glass-button primary start-draw">
+          <span>诚心摇一签</span>
+          <small>SHAKE FOR A SIGN</small>
+        </button>
+        <p class="microcopy">每日一签 · 仅供开心与用餐参考</p>
+      </section>
+
+      <section class="view" data-view="shake">
+        <div class="section-heading">
+          <p class="eyebrow">摇签问食</p>
+          <h2>双手捧签筒</h2>
+          <p>轻点下方签筒，或摇动手机</p>
+        </div>
+        <div class="shake-stage">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <button class="fortune-pot interactive" id="shakePot" aria-label="摇动签筒">
+            <div class="sticks">
+              <i style="--r:-13deg;--h:145px"></i>
+              <i style="--r:-6deg;--h:156px"></i>
+              <i style="--r:2deg;--h:151px"></i>
+              <i style="--r:9deg;--h:140px"></i>
+              <i style="--r:15deg;--h:148px"></i>
+            </div>
+            <span class="pot-rim"></span>
+            <span class="pot-body"><b>诚</b><small>心则灵</small></span>
+          </button>
+          <div class="shake-lines"><i></i><i></i><i></i></div>
+        </div>
+        <div class="shake-progress">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="shake-status">准备好后，轻触签筒</p>
+      </section>
+
+      <section class="view" data-view="drawn">
+        <div class="section-heading compact">
+          <p class="eyebrow">食缘已现</p>
+          <h2>你抽中了</h2>
+        </div>
+        <article class="fortune-slip">
+          <div class="slip-knot"></div>
+          <p class="slip-level">第 <span data-bind="id">--</span> 签</p>
+          <strong class="fortune-level-badge" data-level-badge data-bind="level">--</strong>
+          <div class="slip-character" data-bind="shortFirst">吉</div>
+          <div class="food-visual slip-food" data-food-visual>
+            <img alt="" />
+          </div>
+          <h3 data-bind="foodName">今日食缘</h3>
+          <p class="slip-short" data-bind="shortText">好运正在靠近</p>
+          <div class="slip-meta">
+            <span data-bind="category">类别</span>
+            <span data-bind="luckyPairing">幸运搭配</span>
+          </div>
+        </article>
+        <p class="instruction">签已落定，还需掷筊请示<br />连续两次圣筊，才算与此食有缘</p>
+        <button class="glass-button primary go-cups">前往掷圣杯</button>
+        <button class="text-button redraw">放回重抽</button>
+      </section>
+
+      <section class="view" data-view="cups">
+        <div class="section-heading compact">
+          <p class="eyebrow">请示食缘</p>
+          <h2>掷圣杯</h2>
+          <p>连续两次一正一反，即为圣筊</p>
+        </div>
+        <div class="cup-counter">
+          <span class="active">壹</span><i></i><span>贰</span><i></i><span>叁</span>
+        </div>
+        <div class="cup-stage">
+          <div class="blessing-ring"></div>
+          <div class="moon-block left face-front">
+            <span class="block-surface"></span>
+            <b>正</b><small>平面</small>
+          </div>
+          <div class="moon-block right face-back">
+            <span class="block-surface"></span>
+            <b>反</b><small>凸面</small>
+          </div>
+        </div>
+        <div class="cup-face-guide">
+          <span><i class="front-dot"></i>正面 · 平</span>
+          <span><i class="back-dot"></i>反面 · 凸</span>
+        </div>
+        <div class="cup-result">
+          <strong>诚心一掷</strong>
+          <span>尚余 3 次机会</span>
+        </div>
+        <div class="positive-streak">
+          <span></span><span></span>
+          <small>需连续 2 次圣筊</small>
+        </div>
+        <button class="glass-button primary throw-cups">掷杯请示</button>
+      </section>
+
+      <section class="view details-view" data-view="detail">
+        <article class="detail-fortune-slip">
+          <div class="detail-slip-knot"></div>
+          <div class="detail-slip-header">
+            <span>今日食签</span>
+            <small>FOOD FORTUNE</small>
+          </div>
+          <div class="detail-hero">
+            <p>第 <span data-bind="id">--</span> 签</p>
+            <strong class="fortune-level-badge detail-level" data-level-badge data-bind="level">--</strong>
+            <div class="detail-seal" data-bind="shortFirst">吉</div>
+            <h2 data-bind="foodName">今日食缘</h2>
+            <span class="category-chip" data-bind="category">类别</span>
+          </div>
+          <div class="food-visual detail-food" data-food-visual>
+            <img alt="" />
+          </div>
+          <div class="detail-card">
+            <p class="detail-quote" data-bind="shortText">好运正在靠近</p>
+            <p data-bind="fullText">签文解析</p>
+            <div class="advice-grid">
+              <div><span>宜</span><p data-bind="goodFor">顺心而食</p></div>
+              <div><span>忌</span><p data-bind="avoid">勉强自己</p></div>
+            </div>
+            <div class="pairing">
+              <span>今日开运搭配</span>
+              <strong data-bind="luckyPairing">幸运搭配</strong>
+            </div>
+            <div class="oracle-conclusion" data-bind="conclusion">今日食缘已定。</div>
+          </div>
+          <div class="detail-slip-footer">一餐一签 · 顺心而食</div>
+        </article>
+        <button class="glass-button primary save-and-book">收入集签簿</button>
+        <button class="text-button back-home">再问一签</button>
+      </section>
+
+      <section class="view collection-view" data-view="collection">
+        <div class="section-heading align-left">
+          <p class="eyebrow">我的食缘</p>
+          <h2>集签簿</h2>
+          <p>每一餐，都是生活给你的回答</p>
+        </div>
+        <div class="collection-stats">
+          <div><strong id="collectionCount">0</strong><span>已收集</span></div>
+          <div><strong id="confirmedCount">0</strong><span>已确认</span></div>
+          <div><strong id="hiddenCount">0</strong><span>隐藏签</span></div>
+        </div>
+        <div class="filter-row">
+          <button class="active" data-filter="all">全部</button>
+          <button data-filter="confirmed">已圣筊</button>
+          <button data-filter="hidden">隐藏</button>
+        </div>
+        <div class="collection-list" id="collectionList"></div>
+      </section>
+
+      <nav class="bottom-nav">
+        <a href="#home" data-nav="home"><span>⌂</span><small>首页</small></a>
+        <a href="#shake" data-nav="shake"><span>签</span><small>抽签</small></a>
+        <a href="#collection" data-nav="collection"><span>册</span><small>集签簿</small></a>
+      </nav>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

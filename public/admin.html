@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>今日食签 · 管理后台</title>
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="admin-brand" href="/">
+        <span>食</span>
+        <div><strong>今日食签</strong><small>内容管理中心</small></div>
+      </a>
+      <nav>
+        <button class="active">签文管理</button>
+        <a href="/" target="_blank">打开手机端 ↗</a>
+      </nav>
+      <div class="palette">
+        <i style="background:#482C21"></i><i style="background:#A73E2B"></i><i style="background:#E1D4C2"></i>
+        <small>品牌色</small>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div>
+          <p>CONTENT DATABASE</p>
+          <h1>签文管理</h1>
+          <span>新增、编辑、删除与上下架所有美食签文</span>
+        </div>
+        <button class="primary-button" id="addFortune">＋ 新增签文</button>
+      </header>
+      <section class="summary">
+        <article><span>总签文</span><strong id="totalCount">0</strong></article>
+        <article><span>已上架</span><strong id="activeCount">0</strong></article>
+        <article><span>隐藏签</span><strong id="secretCount">0</strong></article>
+        <article><span>总权重</span><strong id="weightCount">0</strong></article>
+      </section>
+      <section class="panel">
+        <div class="toolbar">
+          <label>⌕ <input id="searchInput" placeholder="搜索编号、食物、签级或类别" /></label>
+          <select id="levelFilter"><option value="">全部签级</option></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>签号</th><th>食物 / 签语</th><th>签级</th><th>类别</th><th>权重</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="fortuneTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="editor">
+      <form method="dialog" id="fortuneForm">
+        <div class="dialog-head">
+          <div><p>FORTUNE EDITOR</p><h2 id="dialogTitle">新增签文</h2></div>
+          <button class="close-button" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <div class="form-grid">
+          <label>签文编号<input name="id" required placeholder="Q033" /></label>
+          <label>签级<input name="level" required placeholder="上签" /></label>
+          <label>食物名称<input name="foodName" required /></label>
+          <label>类别<input name="category" required /></label>
+          <label class="wide">短签语<input name="shortText" required /></label>
+          <label class="wide">完整签文<textarea name="fullText" required></textarea></label>
+          <label>宜<input name="goodFor" required /></label>
+          <label>忌<input name="avoid" required /></label>
+          <label>幸运搭配<input name="luckyPairing" required /></label>
+          <label>图片 URL<input name="image" placeholder="https://..." /></label>
+          <label class="wide">圣筊成功文案<textarea name="successConclusion" required></textarea></label>
+          <label class="wide">失败启示文案<textarea name="failConclusion" required></textarea></label>
+          <label>抽取权重<input name="weight" type="number" min="1" value="10" required /></label>
+          <div class="switches">
+            <label><input name="isHidden" type="checkbox" /> 隐藏签</label>
+            <label><input name="isActive" type="checkbox" checked /> 已上架</label>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button">取消</button>
+          <button type="submit" value="default" class="primary-button">保存签文</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="admin-toast" id="adminToast"></div>
+    <script type="module" src="/admin.js"></script>
+  </body>
+</html>
