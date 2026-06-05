@@ -1,13 +1,14 @@
-const CACHE_NAME = "food-fortune-v3";
+const CACHE_NAME = "food-fortune-v4";
 const APP_SHELL = [
-  "/",
-  "/index.html",
-  "/styles.css",
-  "/app.js",
-  "/manifest.webmanifest",
-  "/assets/app-icon.svg",
-  "/assets/app-icon-180.png",
-  "/assets/food-sprite.png"
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js",
+  "./data/fortunes.json",
+  "./manifest.webmanifest",
+  "./assets/app-icon.svg",
+  "./assets/app-icon-180.png",
+  "./assets/food-sprite.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -33,6 +34,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/index.html"))),
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html"))),
   );
 });

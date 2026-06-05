@@ -3,6 +3,42 @@ const table = document.querySelector("#fortuneTable");
 const editor = document.querySelector("#editor");
 const form = document.querySelector("#fortuneForm");
 const toast = document.querySelector("#adminToast");
+const staticStorageKey = "foodFortuneStaticFortunes";
+
+function appUrl(path) {
+  return new URL(path.replace(/^\//, ""), document.baseURI);
+}
+
+async function getStaticFortunes() {
+  const saved = localStorage.getItem(staticStorageKey);
+  if (saved) return JSON.parse(saved);
+  const response = await fetch(appUrl("data/fortunes.json"));
+  const fortunes = await response.json();
+  localStorage.setItem(staticStorageKey, JSON.stringify(fortunes));
+  return fortunes;
+}
+
+async function staticApi(path, options) {
+  const method = options.method || "GET";
+  const fortunes = await getStaticFortunes();
+  const id = decodeURIComponent(path.split("/api/fortunes/")[1] || "");
+  if (method === "GET") return fortunes;
+  if (method === "POST") {
+    const item = JSON.parse(options.body);
+    if (fortunes.some((fortune) => fortune.id === item.id)) throw new Error("签文编号已存在");
+    fortunes.push(item);
+  } else if (method === "PUT") {
+    const index = fortunes.findIndex((fortune) => fortune.id === id);
+    if (index < 0) throw new Error("找不到签文");
+    fortunes[index] = JSON.parse(options.body);
+  } else if (method === "DELETE") {
+    const index = fortunes.findIndex((fortune) => fortune.id === id);
+    if (index < 0) throw new Error("找不到签文");
+    fortunes.splice(index, 1);
+  }
+  localStorage.setItem(staticStorageKey, JSON.stringify(fortunes));
+  return { ok: true };
+}
 
 function notify(message) {
   toast.textContent = message;
@@ -12,17 +48,22 @@ function notify(message) {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
-  });
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "操作失败");
-  return data;
+  try {
+    const response = await fetch(appUrl(path), {
+      ...options,
+      headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    });
+    if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
+      return response.json();
+    }
+  } catch {
+    // GitHub Pages uses browser-local storage for the standalone admin.
+  }
+  return staticApi(path, options);
 }
 
 async function load() {
-  state.fortunes = await api("/api/fortunes?all=1");
+  state.fortunes = await api("api/fortunes?all=1");
   const levels = [...new Set(state.fortunes.map((item) => item.level))];
   document.querySelector("#levelFilter").innerHTML = `<option value="">全部签级</option>${levels.map((level) => `<option>${level}</option>`).join("")}`;
   render();
@@ -79,7 +120,7 @@ async function removeFortune(id) {
   const item = state.fortunes.find((fortune) => fortune.id === id);
   if (!confirm(`确定删除「${item.foodName}」？此操作会同时删除相关集签记录。`)) return;
   try {
-    await api(`/api/fortunes/${encodeURIComponent(id)}`, { method: "DELETE" });
+    await api(`api/fortunes/${encodeURIComponent(id)}`, { method: "DELETE" });
     notify("签文已删除");
     await load();
   } catch (error) {
@@ -95,7 +136,7 @@ form.addEventListener("submit", async (event) => {
   data.isHidden = form.elements.isHidden.checked;
   data.isActive = form.elements.isActive.checked;
   try {
-    await api(state.editingId ? `/api/fortunes/${encodeURIComponent(state.editingId)}` : "/api/fortunes", {
+    await api(state.editingId ? `api/fortunes/${encodeURIComponent(state.editingId)}` : "api/fortunes", {
       method: state.editingId ? "PUT" : "POST",
       body: JSON.stringify(data),
     });

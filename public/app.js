@@ -120,6 +120,63 @@ const spritePositions = [
   ["0%", "100%"], ["33.333%", "100%"], ["66.666%", "100%"], ["100%", "100%"],
 ];
 
+function appUrl(path) {
+  return new URL(path.replace(/^\//, ""), document.baseURI);
+}
+
+async function loadStaticFortunes() {
+  const saved = localStorage.getItem("foodFortuneStaticFortunes");
+  if (saved) return JSON.parse(saved);
+  const response = await fetch(appUrl("data/fortunes.json"));
+  return response.json();
+}
+
+async function apiRequest(path, options = {}) {
+  try {
+    const response = await fetch(appUrl(path), options);
+    if (response.ok && response.headers.get("content-type")?.includes("application/json")) {
+      return response.json();
+    }
+  } catch {
+    // GitHub Pages has no API server; use the local static data store below.
+  }
+
+  const url = new URL(path, location.origin);
+  if (url.pathname.endsWith("/api/draw")) {
+    const items = (await loadStaticFortunes()).filter((item) => item.isActive);
+    const total = items.reduce((sum, item) => sum + item.weight, 0);
+    let cursor = Math.random() * total;
+    for (const item of items) {
+      cursor -= item.weight;
+      if (cursor <= 0) return item;
+    }
+    return items.at(-1);
+  }
+
+  if (url.pathname.endsWith("/api/collections") && (options.method || "GET") === "POST") {
+    const entry = JSON.parse(options.body);
+    const collections = JSON.parse(localStorage.getItem("foodFortuneCollections") || "[]");
+    const fortunes = await loadStaticFortunes();
+    const fortune = fortunes.find((item) => item.id === entry.fortuneId);
+    const record = {
+      ...fortune,
+      cupAttempts: entry.cupAttempts,
+      consecutivePositive: entry.consecutivePositive,
+      confirmed: entry.confirmed ? 1 : 0,
+      drawnAt: new Date().toISOString(),
+    };
+    const next = [record, ...collections.filter((item) => item.id !== entry.fortuneId)];
+    localStorage.setItem("foodFortuneCollections", JSON.stringify(next));
+    return { ok: true };
+  }
+
+  if (url.pathname.endsWith("/api/collections")) {
+    return JSON.parse(localStorage.getItem("foodFortuneCollections") || "[]");
+  }
+
+  throw new Error("暂时无法读取资料");
+}
+
 function foodSpriteIndex(fortune) {
   const text = `${fortune?.foodName || ""} ${fortune?.category || ""}`;
   if (/龙虾|螃蟹|海鲜/.test(text)) return 1;
@@ -204,9 +261,7 @@ function bindFortune(fortune) {
 }
 
 async function drawFortune() {
-  const response = await fetch("/api/draw", { method: "POST" });
-  if (!response.ok) throw new Error((await response.json()).error);
-  state.currentFortune = await response.json();
+  state.currentFortune = await apiRequest("api/draw", { method: "POST" });
   state.cupAttempts = 0;
   state.positiveStreak = 0;
   state.confirmed = false;
@@ -215,7 +270,7 @@ async function drawFortune() {
 
 async function saveCollection() {
   if (!state.currentFortune) return;
-  await fetch("/api/collections", {
+  await apiRequest("api/collections", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -329,8 +384,7 @@ async function throwCups() {
 
 async function loadCollection() {
   try {
-    const response = await fetch(`/api/collections?clientId=${encodeURIComponent(clientId)}`);
-    state.collection = await response.json();
+    state.collection = await apiRequest(`api/collections?clientId=${encodeURIComponent(clientId)}`);
     renderCollection();
   } catch {
     showToast("集签簿暂时无法读取");
@@ -446,5 +500,5 @@ route(location.hash.slice(1) || "home", false);
 soundButton.classList.toggle("muted", !state.musicEnabled);
 
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+  window.addEventListener("load", () => navigator.serviceWorker.register(appUrl("sw.js")).catch(() => {}));
 }

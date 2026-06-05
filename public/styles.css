@@ -445,7 +445,7 @@ h1 em { color: var(--red); font-style: normal; }
 .food-visual {
   position: relative;
   overflow: hidden;
-  background-image: url("/assets/food-sprite.png");
+  background-image: url("./assets/food-sprite.png");
   background-size: 400% 400%;
   background-position: var(--food-x, 66.666%) var(--food-y, 66.666%);
   background-color: #efe4d5;
