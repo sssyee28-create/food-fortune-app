@@ -7,9 +7,8 @@
 GitHub Pages 会通过 `.github/workflows/pages.yml` 自动发布 `public/`：
 
 - 手机端：`https://sssyee28-create.github.io/food-fortune-app/`
-- 本地后台：`https://sssyee28-create.github.io/food-fortune-app/admin.html`
 
-静态网站的签文编辑和集签记录保存在当前浏览器；Node 服务器版本则使用 SQLite 持久化数据库。
+公开网站只包含手机端玩法，不发布管理后台。管理后台仅在本机或受保护的 Node 服务器版本通过 `/admin.html` 使用，数据存入 SQLite。
 
 ## 启动
 
